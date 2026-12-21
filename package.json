@@ -1,0 +1,38 @@
+{
+  "name": "@wxn0brp/flanker-editor",
+  "version": "0.0.2",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "description": "Flexible code editor with TypeScript language support",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wxn0brP/FlankerEditor.git"
+  },
+  "homepage": "https://github.com/wxn0brP/FlankerEditor",
+  "author": "wxn0brP",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "*",
+    "@wxn0brp/biome": "*",
+    "esbuild": "^0.28.2",
+    "tsc-alias": "^1",
+    "typescript": "^7",
+    "typescript-ls": "npm:typescript@5.9"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    }
+  }
+}
