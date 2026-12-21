@@ -1,0 +1,113 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@wxn0brp/flanker-editor</title><meta name="description" content="Documentation for @wxn0brp/flanker-editor"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script><script async src="assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@wxn0brp/flanker-editor</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@wxn0brp/flanker-editor</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="wxn0brpflanker-editor" class="tsd-anchor-link">@wxn0brp/flanker-editor<a href="#wxn0brpflanker-editor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Code editor with TypeScript support that works out of the box. One <code>createEditor</code> call gives you syntax coloring, completions, hover information and diagnostics. The editing layer is plain DOM and the language service runs in a bundled Web Worker, so there is no frontend framework or editor framework to configure.</p>
+<h2 id="features" class="tsd-anchor-link">Features<a href="#features" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>Syntax coloring with a built-in tokenizer, with no highlighting dependency.</li>
+<li>TypeScript completions, quick info and diagnostics from a language service in a worker.</li>
+<li>Registering arbitrary <code>.d.ts</code> files at runtime, so uploaded or generated types are immediately available.</li>
+<li>Line numbers, tab handling, auto-closing quotes and brackets, and scroll synchronization.</li>
+<li>Undo with <code>Ctrl/Cmd+Z</code>, redo with <code>Ctrl/Cmd+U</code> (also <code>Ctrl+Y</code> and <code>Ctrl/Cmd+Shift+Z</code>), and cut selection with <code>Ctrl/Cmd+X</code>.</li>
+<li>On-demand formatting with <code>Ctrl+Shift+F</code> or <code>Ctrl+K</code>; pressing Tab on an unindented line aligns it with the surrounding block.</li>
+<li>No frontend framework dependency. The default stylesheet is injected automatically.</li>
+</ul>
+<h2 id="installation" class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">bun</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-2">@wxn0brp/flanker-editor</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Copy <code>node_modules/@wxn0brp/flanker-editor/dist/ts.worker.js</code> next to the bundle that creates the editor. By default the worker is resolved relative to the module that calls <code>createEditor</code>, so a bundle in <code>/dist/</code> expects the worker at <code>/dist/ts.worker.js</code>.</p>
+<h2 id="usage" class="tsd-anchor-link">Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-3">import</span><span class="hl-1"> { </span><span class="hl-4">createEditor</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&quot;@wxn0brp/flanker-editor&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">editor</span><span class="hl-1"> = </span><span class="hl-0">createEditor</span><span class="hl-1">({</span><br/><span class="hl-1">	</span><span class="hl-4">element:</span><span class="hl-1"> </span><span class="hl-2">&quot;#editor&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">	</span><span class="hl-4">value:</span><span class="hl-1"> </span><span class="hl-2">&quot;q = { lim };;&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">	</span><span class="hl-0">onChange</span><span class="hl-4">:</span><span class="hl-1"> </span><span class="hl-4">value</span><span class="hl-1"> </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-4">localStorage</span><span class="hl-1">.</span><span class="hl-0">setItem</span><span class="hl-1">(</span><span class="hl-2">&quot;query&quot;</span><span class="hl-1">, </span><span class="hl-4">value</span><span class="hl-1">),</span><br/><span class="hl-1">});</span><br/><br/><span class="hl-3">await</span><span class="hl-1"> </span><span class="hl-4">editor</span><span class="hl-1">.</span><span class="hl-0">addLib</span><span class="hl-1">(</span><br/><span class="hl-1">	</span><span class="hl-2">&quot;file:///types.d.ts&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">	</span><span class="hl-2">&quot;interface Query { limit?: number; }</span><span class="hl-7">\n</span><span class="hl-2">declare var q: Query;&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">);</span><br/><br/><span class="hl-4">editor</span><span class="hl-1">.</span><span class="hl-0">addCommand</span><span class="hl-1">(</span><span class="hl-2">&quot;ctrl+enter&quot;</span><span class="hl-1">, () </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-0">runQuery</span><span class="hl-1">(</span><span class="hl-4">editor</span><span class="hl-1">.</span><span class="hl-0">getValue</span><span class="hl-1">()));</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The <code>element</code> option accepts a selector or an <code>HTMLElement</code>. The editor fills its container, so the container needs an explicit height.</p>
+<h2 id="api" class="tsd-anchor-link">API<a href="#api" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createEditor(options)</code></td>
+<td>Creates an editor with its own TypeScript worker.</td>
+</tr>
+<tr>
+<td><code>getValue()</code> / <code>setValue(value)</code></td>
+<td>Reads and replaces the text.</td>
+</tr>
+<tr>
+<td><code>addLib(path, content)</code></td>
+<td>Registers a declaration file. Use a stable virtual path so updates replace the previous version.</td>
+</tr>
+<tr>
+<td><code>removeLib(path)</code></td>
+<td>Removes a previously registered declaration file.</td>
+</tr>
+<tr>
+<td><code>addCommand(binding, handler)</code></td>
+<td>Binds a shortcut such as <code>ctrl+enter</code>.</td>
+</tr>
+<tr>
+<td><code>getCursor()</code> / <code>setCursor(offset)</code></td>
+<td>Reads and moves the caret.</td>
+</tr>
+<tr>
+<td><code>insertText(text, start?, end?)</code></td>
+<td>Inserts text at a position.</td>
+</tr>
+<tr>
+<td><code>format()</code></td>
+<td>Reformats indentation and spacing of the whole text.</td>
+</tr>
+<tr>
+<td><code>focus()</code> / <code>destroy()</code></td>
+<td>Focuses or disposes the editor.</td>
+</tr>
+</tbody>
+</table>
+<p>Options: <code>element</code>, <code>value</code>, <code>onChange</code>, <code>workerUrl</code>, <code>transformCode</code>, <code>placeholder</code> and <code>readOnly</code>. <code>workerUrl</code> is only needed when the worker is served from a different path than the default. <code>transformCode</code> can exclude generated blocks from TypeScript analysis, for example appended query results.</p>
+<h2 id="building" class="tsd-anchor-link">Building<a href="#building" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">bun</span><span class="hl-1"> </span><span class="hl-2">install</span><br/><span class="hl-0">bun</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">build</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The build compiles the library with <code>tsc</code>, resolves path aliases with <code>tsc-alias</code>, then bundles the worker with esbuild. <code>typescript@5.9</code> is used only to build the worker; the library itself is compiled with <code>typescript@7</code>.</p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#wxn0brpflanker-editor"><span>@wxn0brp/flanker-<wbr/>editor</span></a>
+<ul>
+<li><a href="#features"><span>Features</span></a></li>
+<li><a href="#installation"><span>Installation</span></a></li>
+<li><a href="#usage"><span>Usage</span></a></li>
+<li><a href="#api"><span>API</span></a></li>
+<li><a href="#building"><span>Building</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@wxn0brp/flanker-editor</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
