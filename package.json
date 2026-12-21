@@ -1,6 +1,6 @@
 {
 	"name": "@wxn0brp/flanker-editor",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",
 	"description": "Flexible code editor with TypeScript language support",
