@@ -21,7 +21,7 @@
 		"esbuild": "^0.28.2",
 		"tsc-alias": "^1",
 		"typescript": "^7",
-		"typescript-ls": "npm:typescript@5.9"
+		"typescript-ls": "npm:typescript@7.1"
 	},
 	"files": [
 		"dist"
